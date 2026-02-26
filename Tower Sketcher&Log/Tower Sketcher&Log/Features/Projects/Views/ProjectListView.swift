@@ -30,17 +30,18 @@ struct ProjectListView: View {
             } else {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 16) {
-                        ForEach(store.projects) { project in
+                        ForEach(Array(store.projects.enumerated()), id: \.element.id) { index, project in
                             SwipeableProjectCard(
                                 project: project,
+                                accentColor: index % 2 == 0 ? DesignSystem.Colors.blueAccent : DesignSystem.Colors.yellowAccent,
                                 onTap: { router.push(.projectDetail(project)) },
                                 onEdit: { router.push(.editProject(project)) },
                                 onDelete: {
-                                projectToDelete = project
-                                showDeleteAlert = true
-                            }
-                        )
-                    }
+                                    projectToDelete = project
+                                    showDeleteAlert = true
+                                }
+                            )
+                        }
 
                     Button {
                         router.push(.newProject)
@@ -86,6 +87,7 @@ struct ProjectListView: View {
 
 private struct SwipeableProjectCard: View {
     let project: Project
+    let accentColor: Color
     let onTap: () -> Void
     let onEdit: () -> Void
     let onDelete: () -> Void
@@ -221,10 +223,12 @@ private struct SwipeableProjectCard: View {
     @ViewBuilder
     private var projectImage: some View {
         ZStack {
+            accentColor
+
             if let fileName = project.sketchImageFileName ?? project.imageFileName {
                 let url = store.imageURL(for: fileName)
                 CachedAsyncImage(url: url) { image in
-                    image.resizable().scaledToFill()
+                    image.resizable().scaledToFit()
                 } placeholder: {
                     EmptyView()
                 }
