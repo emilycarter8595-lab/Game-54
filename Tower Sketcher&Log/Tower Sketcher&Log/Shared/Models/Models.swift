@@ -25,7 +25,8 @@ extension TowerType {
             examples: [
                 "John Hancock Center — diagonal bracing",
                 "Willis Tower — bundled tube system"
-            ]
+            ],
+            imageFileName: "type_Box"
         ),
         TowerType(
             name: "Needle",
@@ -33,7 +34,8 @@ extension TowerType {
             examples: [
                 "Burj Khalifa — vertical dominance",
                 "Shanghai Tower — aerodynamic height"
-            ]
+            ],
+            imageFileName: "type_Needle"
         ),
         TowerType(
             name: "Sculpture",
@@ -41,7 +43,8 @@ extension TowerType {
             examples: [
                 "Turning Torso — twisted form",
                 "Absolute World Towers — flowing curves"
-            ]
+            ],
+            imageFileName: "type_Sculpture"
         ),
         TowerType(
             name: "Multi-Core",
@@ -49,7 +52,8 @@ extension TowerType {
             examples: [
                 "Petronas Towers — twin connection",
                 "Marina Bay Sands — unified structure"
-            ]
+            ],
+            imageFileName: "type_Multi-Core"
         )
     ]
 }

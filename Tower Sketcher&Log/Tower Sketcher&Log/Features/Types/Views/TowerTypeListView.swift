@@ -193,13 +193,21 @@ private struct SwipeableTypeCard: View {
     private var typeImage: some View {
         ZStack {
             if let fileName = type.imageFileName {
-                let url = store.imageURL(for: fileName)
-                CachedAsyncImage(url: url) { image in
-                    image.resizable().scaledToFill()
-                } placeholder: {
-                    EmptyView()
+                if !fileName.hasSuffix(".jpg") {
+                    if let uiImage = UIImage(named: fileName) {
+                        Image(uiImage: uiImage)
+                            .resizable()
+                            .scaledToFill()
+                    }
+                } else {
+                    let url = store.imageURL(for: fileName)
+                    CachedAsyncImage(url: url) { image in
+                        image.resizable().scaledToFill()
+                    } placeholder: {
+                        EmptyView()
+                    }
+                    .id(fileName)
                 }
-                .id(fileName)
             } else {
                 Color.clear
             }

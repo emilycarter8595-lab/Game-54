@@ -116,13 +116,13 @@ struct TowerTypeDetailView: View {
             DesignSystem.Colors.cardBg
 
             if let fileName = type.imageFileName {
-                if !fileName.hasSuffix(".jpg") { // Bundle image
+                if !fileName.hasSuffix(".jpg") {
                     if let uiImage = UIImage(named: fileName) {
                         Image(uiImage: uiImage)
                             .resizable()
                             .scaledToFill()
                     }
-                } else { // Document directory image
+                } else {
                     let url = store.imageURL(for: fileName)
                     if let data = try? Data(contentsOf: url), let uiImage = UIImage(data: data) {
                         Image(uiImage: uiImage)

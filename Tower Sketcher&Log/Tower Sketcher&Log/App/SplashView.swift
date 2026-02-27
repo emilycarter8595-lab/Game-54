@@ -7,21 +7,23 @@ struct SplashView: View {
     var body: some View {
         GeometryReader { proxy in
             let isLandscape = proxy.size.width > proxy.size.height
-
             let isCompact = proxy.size.height < 700
 
             ZStack {
                 Image(isLandscape ? "bg_loading_horizontal" : "bg_loading")
                     .resizable()
                     .scaledToFill()
-                    .ignoresSafeArea()
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .clipped()
 
                 VStack(spacing: 0) {
                     Spacer()
 
-                    mainContentView
+                    Image(isLandscape ? "icon_horizontal" : "icon_vertical")
+                        .resizable()
+                        .scaledToFit()
                         .frame(maxWidth: isLandscape ? proxy.size.width * 0.8 : proxy.size.width * 0.85)
-                        .frame(maxHeight: isLandscape ? proxy.size.height * 0.6 : proxy.size.height * (isCompact ? 0.45 : 0.6))
+                        .frame(maxHeight: isLandscape ? proxy.size.height * 0.5 : proxy.size.height * (isCompact ? 0.4 : 0.5))
 
                     Spacer()
 
@@ -35,18 +37,8 @@ struct SplashView: View {
             withAnimation(.easeInOut(duration: 1.0)) {
                 progress = 1.0
             }
-            // Transition logic is handled by the root view when data is loaded
         }
         .ignoresSafeArea()
-    }
-
-    private var mainContentView: some View {
-        GeometryReader { p in
-            let isLandscape = p.size.width > p.size.height
-            Image(isLandscape ? "icon_horizontal" : "icon_vertical")
-                .resizable()
-                .scaledToFit()
-        }
     }
 
     private var loadingBarView: some View {

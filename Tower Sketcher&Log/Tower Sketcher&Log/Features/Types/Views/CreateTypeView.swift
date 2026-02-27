@@ -192,7 +192,7 @@ struct CreateTypeView: View {
                     if !trimmed.isEmpty {
                         examples.append(trimmed)
                         newExample = ""
-                        focusedField = .example(0) // keep focus to add another
+                        focusedField = .example(0)
                     }
                 }
 
